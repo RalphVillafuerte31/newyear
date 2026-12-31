@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Mahal :)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2b102b, #642b50, #a34d70);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.heart {
+    font-size: 65px;
+    color: #ffb6d5;
+    animation: heartbeat 1.5s infinite;
+}
+
+.small-title {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 20px;
+    color: #ffd3e5;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 85px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+h1 span {
+    font-family: 'Dancing Script', cursive;
+    color: #ffb6d5;
+    font-size: 1.3em;
+}
+
+.subtitle {
+    max-width: 450px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #ffe5ef;
+}
+
+.countdown {
+    margin: 30px 0;
+    padding: 12px 25px;
+    border: 1px solid #ffc4dc;
+    border-radius: 30px;
+    background: #ffffff12;
+    font-size: 14px;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ffb6d5;
+    color: #59223f;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: white;
+}
+
+/* MEMORIES */
+
+.memories {
+    width: 100%;
+    max-width: 850px;
+    margin: 75px auto 50px;
+}
+
+.memories h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    color: #ffb6d5;
+    margin-bottom: 10px;
+}
+
+.memory-subtitle {
+    font-size: 13px;
+    color: #ffe5ef;
+    margin-bottom: 35px;
+}
+
+.main-photo {
+    max-width: 420px;
+    margin: 0 auto 45px;
+    padding: 12px;
+    background: #fff0f5;
+    border-radius: 12px;
+    transform: rotate(-2deg);
+    box-shadow: 0 10px 30px #0004;
+}
+
+.main-photo img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.main-photo p {
+    color: #873c60;
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    padding: 12px 5px 5px;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.photo-card {
+    background: #fff0f5;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px #0003;
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-8px) rotate(2deg);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.photo-card p {
+    color: #873c60;
+    font-family: 'Dancing Script', cursive;
+    font-size: 17px;
+    padding: 12px 2px;
+}
+
+/* LOVE MESSAGE */
+
+.love-note {
+    max-width: 550px;
+    margin: 60px auto;
+    padding: 30px;
+    border: 1px solid #ffb6d5;
+    border-radius: 20px;
+    background: #ffffff0d;
+}
+
+.love-note h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 35px;
+    color: #ffb6d5;
+    margin-bottom: 15px;
+}
+
+.love-note p {
+    font-size: 13px;
+    line-height: 2;
+    color: #ffe5ef;
+}
+
+/* LETTER POPUP */
+
+.letter {
+    position: fixed;
+    inset: 0;
+    background: #160b18dd;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.letter.show {
+    display: flex;
+    animation: fadeIn 0.5s;
+}
+
+.letter-content {
+    background: #fff0f5;
+    color: #66334c;
+    padding: 40px 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 50px #0005;
+    animation: popUp 0.5s;
+}
+
+.letter-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.letter-content p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.letter-content h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    margin: 25px 0;
+    color: #c14d7e;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px !important;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ffb6d5;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp linear forwards;
+}
+
+footer {
+    margin-top: 50px;
+    font-size: 11px;
+    color: #ffd3e5;
+}
+
+/* ANIMATIONS */
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popUp {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .photo-card img {
+        height: 150px;
+    }
+
+    .main-photo img {
+        height: 280px;
+    }
+
+    .letter-content {
+        padding: 35px 22px;
+    }
+
+    .small-title {
+        letter-spacing: 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <div class="heart">♡</div>
+
+    <p class="small-title">A LITTLE SURPRISE FOR YOU</p>
+
+    <h1>
+        Happy New Year Mahal!<br>
+        <span>2027!</span>
+    </h1>
+
+    <p class="subtitle">
+        Another year, another thousand reasons
+        to be thankful for you.
+    </p>
+
+    <div class="countdown" id="countdown">
+        Counting down to our new chapter 
+    </div>
+
+    <!-- OUR MEMORIES -->
+
+    <section class="memories">
+
+        <h2>Our Little Memories</h2>
+
+        <p class="memory-subtitle">
+            Every picture holds a memory I never want to forget.
+        </p>
+
+        <!-- MAIN PHOTO -->
+
+        <div class="main-photo">
+            <img src="images/us.jpg" alt="Our favorite picture">
+            <p>My favorite person, my favorite memories.</p>
+        </div>
+
+        <!-- PHOTO GALLERY -->
+
+        <div class="photo-gallery">
+
+            <div class="photo-card">
+                <img src="images/memory1.jpg" alt="Our memory one">
+                <p>One of my favorite days</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/memory2.jpg" alt="Our memory two">
+                <p>A moment worth remembering</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/memory3.jpg" alt="Our memory three">
+                <p>More memories to come</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PERSONAL MESSAGE -->
+
+    <section class="love-note">
+
+        <h2>To More Years Together</h2>
+
+        <p>
+            If there's one thing I want to bring into this
+            new year, it's more memories with you.
+            More laughter, more adventures, more random
+            moments, and more reasons to be happy.
+        </p>
+
+    </section>
+
+    <!-- SURPRISE BUTTON -->
+
+    <button id="openBtn">
+        Open this:)
+    </button>
+
+    <!-- LETTER -->
+
+    <section class="letter" id="letter">
+
+        <div class="letter-content">
+
+            <div class="close" id="closeBtn">×</div>
+
+            <h2>To My Favorite Person</h2>
+
+            <p>Happy New Year, Mahal.</p>
+
+            <p>
+                As we welcome another year, I just want
+                you to know how grateful I am to have
+                you in my life.
+            </p>
+
+            <p>
+                Thank you for being part of my days,
+                for making ordinary moments special,
+                and for giving me so many reasons to smile.
+            </p>
+
+            <p>
+                I hope this year brings you happiness,
+                success, peace, and everything your
+                heart wishes for.
+            </p>
+
+            <p>
+                No matter what this new year brings,
+                I hope we continue making beautiful
+                memories together.
+            </p>
+
+            <h3>I choose you, in every year.</h3>
+
+            <p class="signature">
+                With all my love,<br>
+                Renz :)
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Hope you like it | January 1, 2027
+    </footer>
+
+</main>
+
+<script>
+
+// OPEN AND CLOSE LETTER
+
+const openBtn = document.getElementById("openBtn");
+const closeBtn = document.getElementById("closeBtn");
+const letter = document.getElementById("letter");
+
+openBtn.addEventListener("click", () => {
+    letter.classList.add("show");
+});
+
+closeBtn.addEventListener("click", () => {
+    letter.classList.remove("show");
+});
+
+letter.addEventListener("click", (event) => {
+    if (event.target === letter) {
+        letter.classList.remove("show");
+    }
+});
+
+// NEW YEAR COUNTDOWN
+
+function updateCountdown() {
+
+    const newYear = new Date("January 1, 2027 00:00:00").getTime();
+
+    const now = new Date().getTime();
+
+    const difference = newYear - now;
+
+    if (difference <= 0) {
+        document.getElementById("countdown").innerHTML =
+            "Happy New Year 2027! ♡";
+        return;
+    }
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("countdown").innerHTML =
+        `${days}d ${hours}h ${minutes}m ${seconds}s until 2027 ♡`;
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("floating-heart");
+
+    heart.innerHTML = "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (Math.random() * 4 + 4) + "s";
+
+    heart.style.fontSize =
+        (Math.random() * 15 + 12) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 600);
+
+</script>
+
+</body>
+</html>
